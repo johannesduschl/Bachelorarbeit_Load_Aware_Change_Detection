@@ -27,3 +27,5 @@ services:
       context: .
       dockerfile: receiver/Dockerfile
     image: receiver
+    volumes:
+      - ./results:/app/results
