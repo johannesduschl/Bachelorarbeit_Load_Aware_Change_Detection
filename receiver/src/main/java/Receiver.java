@@ -29,8 +29,8 @@ public class Receiver {
     private static final Path QUEUE_LOG = Path.of("/app/results/receiver_queue.csv");
 
     private static final long MIN_PROCESSING_MS = 2;
-    private static final long MAX_PROCESSING_MS = 20;
-    private static final long IDLE_TIMEOUT_SECONDS = 60;
+    private static final long MAX_PROCESSING_MS = 40;
+    private static final long IDLE_TIMEOUT_SECONDS = 30;
 
     private static final AtomicLong lastReceived = new AtomicLong(System.nanoTime());
     private static final AtomicLong receivedCount = new AtomicLong();

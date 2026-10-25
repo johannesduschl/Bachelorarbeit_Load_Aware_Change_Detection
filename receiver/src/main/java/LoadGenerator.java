@@ -7,7 +7,7 @@ import java.util.List;
 
 public class LoadGenerator {
     private static final int MACHINE_ID = 1036;
-    private static final long INTERVAL_MS = 10_000;
+    private static final long INTERVAL_MS = 5_000;
     private final List<Double> utilizationValues = new ArrayList<>();
     private final long startTime;
 

@@ -13,7 +13,7 @@ public class Main {
     static ChangeDetector changeDetector = new StaticCusumChangeDetector();
 
     public static void main(String[] args) {
-        System.out.println("ChangeDetector started.");
+        System.out.println("ChangeDetector started as " + changeDetector.getClass().getSimpleName() + ".");
         try {
             createWeatherServer(changeDetector);
         } catch (Exception e) {
