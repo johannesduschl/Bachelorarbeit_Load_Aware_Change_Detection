@@ -23,6 +23,7 @@ subprojects {
         add("implementation", "com.google.protobuf:protobuf-java:3.25.3")
         add("implementation", "javax.annotation:javax.annotation-api:1.3.2")
         add("implementation", "nz.ac.waikato.cms.moa:moa:2024.07.0")
+        add("implementation", "com.github.haifengl:smile-core:7.2.0")
     }
 
     configure<com.google.protobuf.gradle.ProtobufExtension> {

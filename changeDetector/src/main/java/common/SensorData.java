@@ -10,4 +10,5 @@ import java.time.LocalDateTime;
 public class SensorData {
     LocalDateTime timestamp;
     double value;
+    private long sequenceIndex;
 }

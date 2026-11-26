@@ -1,0 +1,1 @@
+public record SensorObservation(long sequenceIndex, long timestamp, double temperature, long receivedAtNano) {}

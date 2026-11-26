@@ -16,9 +16,16 @@ public class LoadAwareAdaptiveChangeDetector extends ChangeDetector {
     private volatile double utilization;
     private final double targetUtilization = 0.5;
 
+    private final ScheduledExecutorService utilizationScheduler = Executors.newSingleThreadScheduledExecutor();
+
     public LoadAwareAdaptiveChangeDetector() {
-        ScheduledExecutorService utilizationScheduler = Executors.newSingleThreadScheduledExecutor();
         utilizationScheduler.scheduleAtFixedRate(() -> utilization = receiverClient.getReceiverUtilization(), 0, 1, TimeUnit.SECONDS);
+    }
+
+
+    @Override
+    protected void stopBackgroundTasks() {
+        utilizationScheduler.shutdownNow();
     }
 
     @Override

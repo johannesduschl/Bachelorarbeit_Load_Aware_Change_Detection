@@ -1,16 +1,24 @@
 services:
-
-  weatherSensor:
-    build:
-      context: .
-      dockerfile: weatherSensor/Dockerfile
-    image: weather-sensor
-
-  oilSensor:
-    build:
+  oilDataExport:
+    build: &oilBuild
       context: .
       dockerfile: oilSensor/Dockerfile
     image: oil-sensor
+    entrypoint: ["java", "-cp", "/app/lib/*", "OilTrainingExport"]
+    volumes:
+      - ./forecast-data:/app/forecast-data
+
+  receiver:
+    build:
+      context: .
+      dockerfile: receiver/Dockerfile
+    image: receiver
+    depends_on:
+      oilDataExport:
+        condition: service_completed_successfully
+    volumes:
+      - ./results:/app/results
+      - ./forecast-data:/app/training:ro
 
   changeDetector:
     build:
@@ -18,14 +26,32 @@ services:
       dockerfile: changeDetector/Dockerfile
     image: change-detector
     depends_on:
-      - weatherSensor
-      - oilSensor
       - receiver
 
-  receiver:
+  oilSensor:
+    build: *oilBuild
+    image: oil-sensor
+    depends_on:
+      - changeDetector
+
+  forecastEvaluator:
+    image: receiver
+    entrypoint: ["java", "-cp", "/app/lib/*", "ForecastEvaluator"]
+    depends_on:
+      receiver:
+        condition: service_completed_successfully
+      oilSensor:
+        condition: service_completed_successfully
+    volumes:
+      - ./forecast-data:/app/forecast-data:ro
+      - ./results:/app/results:ro
+
+  weatherSensor:
+    profiles:
+      - weather
     build:
       context: .
-      dockerfile: receiver/Dockerfile
-    image: receiver
-    volumes:
-      - ./results:/app/results
+      dockerfile: weatherSensor/Dockerfile
+    image: weather-sensor
+    depends_on:
+      - changeDetector

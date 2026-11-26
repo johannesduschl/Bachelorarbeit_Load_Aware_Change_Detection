@@ -40,8 +40,9 @@ public class DataService extends ChangeDetectorServiceGrpc.ChangeDetectorService
             @Override
             public void onNext(WeatherDataRequest request) {
                 LocalDateTime timestamp = LocalDateTime.ofInstant(Instant.ofEpochSecond(request.getTimestamp()), ZoneOffset.UTC);
-                SensorData data = new SensorData(timestamp, request.getTemperature());
+                SensorData data = new SensorData(timestamp, request.getTemperature(), request.getSequenceIndex());
                 changeDetector.sendSensorData(data);
+                changeDetector.sendForecastTickIfScheduled(data.getSequenceIndex());
             }
 
             @Override
@@ -51,6 +52,7 @@ public class DataService extends ChangeDetectorServiceGrpc.ChangeDetectorService
 
             @Override
             public void onCompleted() {
+                changeDetector.finishExperiment();
                 responseObserver.onNext(WeatherDataResponse.newBuilder().setReceived(true).build());
                 responseObserver.onCompleted();
             }

@@ -23,6 +23,12 @@ public abstract class ChangeDetector {
     @Setter
     private Runnable inactivityCallback;
 
+    private static final long FORECAST_INTERVAL = 50; // every n data points, send a forecast trigger to receiver for consistent forecasting
+
+    public void sendForecastTickIfScheduled(long sequenceIndex) {
+        if ((sequenceIndex + 1) % FORECAST_INTERVAL == 0) receiverClient.sendForecastTick(sequenceIndex);
+    }
+
     public double getK(){
         return 0.25 * globalStd;
     }
@@ -42,6 +48,12 @@ public abstract class ChangeDetector {
 
     public abstract void sendSensorData(SensorData entry);
 
+    public void finishExperiment() {
+        stopBackgroundTasks();
+        receiverClient.close();
+    }
+
+    protected void stopBackgroundTasks() {}
 
     protected void resetInactivityTimer() {
         inactivityTimer.cancel();

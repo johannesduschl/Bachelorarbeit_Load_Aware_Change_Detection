@@ -1,0 +1,16 @@
+Evaluator ML:
+[ForecastEvaluator] Evaluated forecasts: 2999
+2026-11-26 09:56:33
+[ForecastEvaluator] Skipped forecasts: 1
+2026-11-26 09:56:33
+[ForecastEvaluator] Smile MAE: 3.672502 | RMSE: 4.431875
+2026-11-26 09:56:33
+
+
+[ForecastEvaluator] Naive MAE: 3.677017 | RMSE: 4.435227
+
+
+Benchmark:
+2026-11-26 09:56:09
+BenchmarkResult(sentCount=3974, discardedCount=146026, transmissionRate=0.026493333333333334, mae=2.3048655718846707,
+rmse=2.928709874075839, maxError=19.19999999999999, maeTRMetric=0.059925137697826966, latency=310317)

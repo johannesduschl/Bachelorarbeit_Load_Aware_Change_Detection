@@ -30,6 +30,8 @@ message GlobalMeanResponse {
 message WeatherDataRequest {
   int64 timestamp = 1;
   double temperature = 2;
+  int64 sequence_index = 3;
+  bool forecast_tick = 4;
 }
 
 message WeatherDataResponse {
