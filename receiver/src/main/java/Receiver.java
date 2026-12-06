@@ -26,7 +26,7 @@ public class Receiver {
     private static final BlockingQueue<SensorObservation> queue = new LinkedBlockingQueue<>();
     private static final Path QUEUE_LOG = Path.of("/app/results/receiver_queue.csv");
     private static final Path FORECAST_LOG = Path.of("/app/results/receiver_forecasts.csv");
-    private static final Path TRAINING_FILE = Path.of("/app/training/oil_train.csv");
+    private static final Path TRAINING_FILE = Path.of(System.getenv().getOrDefault("TRAINING_FILE", "/app/training/oil_train.csv"));
 
     private static final long MIN_PROCESSING_MS = 2;
     private static final long MAX_PROCESSING_MS = 40;
@@ -60,9 +60,10 @@ public class Receiver {
                 while (!Thread.currentThread().isInterrupted()) {
                     SensorObservation observation = queue.take();
                     double utilization = Math.max(0.0, Math.min(1.0, loadGenerator.getUtilization()));
-                    long processingTimeMs = Math.round(MIN_PROCESSING_MS + (MAX_PROCESSING_MS - MIN_PROCESSING_MS) * utilization);
 
+                    long processingTimeMs = Math.round(MIN_PROCESSING_MS + (MAX_PROCESSING_MS - MIN_PROCESSING_MS) * utilization);
                     Thread.sleep(processingTimeMs);
+
                     timeSeriesBuffer.addObservation(observation);
                     processedCount.incrementAndGet();
                     processedInterval.incrementAndGet();

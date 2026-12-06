@@ -1,10 +1,13 @@
 services:
-  oilDataExport:
-    build: &oilBuild
+  dataExport:
+    build: &sensorBuild
       context: .
-      dockerfile: oilSensor/Dockerfile
-    image: oil-sensor
-    entrypoint: ["java", "-cp", "/app/lib/*", "OilTrainingExport"]
+      dockerfile: ${DATASET:-weather}Sensor/Dockerfile
+    image: ${DATASET:-weather}-sensor
+    entrypoint:
+      - sh
+      - -c
+      - "case '${DATASET:-weather}' in oil) exec java -cp '/app/lib/*' OilTrainingExport ;; weather) exec java -cp '/app/lib/*' WeatherTrainingExport ;; *) echo 'Invalid DATASET'; exit 1 ;; esac"
     volumes:
       - ./forecast-data:/app/forecast-data
 
@@ -14,8 +17,10 @@ services:
       dockerfile: receiver/Dockerfile
     image: receiver
     depends_on:
-      oilDataExport:
+      dataExport:
         condition: service_completed_successfully
+    environment:
+      TRAINING_FILE: /app/training/${DATASET:-weather}_train.csv
     volumes:
       - ./results:/app/results
       - ./forecast-data:/app/training:ro
@@ -28,9 +33,9 @@ services:
     depends_on:
       - receiver
 
-  oilSensor:
-    build: *oilBuild
-    image: oil-sensor
+  sensor:
+    build: *sensorBuild
+    image: ${DATASET:-weather}-sensor
     depends_on:
       - changeDetector
 
@@ -40,18 +45,10 @@ services:
     depends_on:
       receiver:
         condition: service_completed_successfully
-      oilSensor:
+      sensor:
         condition: service_completed_successfully
+    environment:
+      TRUTH_FILE: /app/forecast-data/${DATASET:-weather}_test_truth.csv
     volumes:
       - ./forecast-data:/app/forecast-data:ro
       - ./results:/app/results:ro
-
-  weatherSensor:
-    profiles:
-      - weather
-    build:
-      context: .
-      dockerfile: weatherSensor/Dockerfile
-    image: weather-sensor
-    depends_on:
-      - changeDetector
