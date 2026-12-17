@@ -8,7 +8,7 @@ public class AdaptiveCusumChangeDetector extends ChangeDetector {
 
     private double positiveCusum = 0;
     private double negativeCusum = 0;
-    private final double alpha = 0.05;
+    private final double alpha = 0.01;
     private double runningMean;
 
     @Override

@@ -12,7 +12,7 @@ public class WeatherDataOverviewExporter {
     private static final int SAMPLE_INTERVAL = 1000;
 
     public static void main(String[] args) throws IOException {
-        InputStream input = WeatherDataOverviewExporter.class.getClassLoader().getResourceAsStream("data_cleaned.txt");
+        InputStream input = WeatherDataOverviewExporter.class.getClassLoader().getResourceAsStream("data_cleaned_sensor_31.txt");
         if (input == null) throw new IOException("data_cleaned.txt nicht gefunden");
 
         int validCount = 0, exportedCount = 0, skippedCount = 0;

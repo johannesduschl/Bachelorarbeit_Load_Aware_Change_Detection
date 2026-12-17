@@ -1,0 +1,17 @@
+
+
+[ForecastEvaluator] Smile MAE: 1.512742 | RMSE: 1.956864
+
+
+
+Received global mean: 22.731358815575728
+2026-12-17 17:59:13
+
+
+Received global sigma: 3.6991204979373666
+2026-12-17 17:59:40
+
+
+No data received for 10 seconds
+BenchmarkResult(sentCount=53, discardedCount=15160, transmissionRate=0.0034838624860316835,
+mae=1.4453661873350827, rmse=1.9298153059883516, maxError=4.713800000000003, latency=802434)

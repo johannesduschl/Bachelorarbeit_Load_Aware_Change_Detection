@@ -1,7 +1,7 @@
 public class Main {
 
     private static final boolean IS_ACTIVE = true;
-    private static final int DATA_SIZE = 1_000_000;
+    private static final int DATA_SIZE = 50707;
 
     public static void main(String[] args) {
 

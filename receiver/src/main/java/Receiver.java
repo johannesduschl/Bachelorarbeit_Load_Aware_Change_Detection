@@ -32,7 +32,7 @@ public class Receiver {
     private static final long MAX_PROCESSING_MS = 40;
     private static final long IDLE_TIMEOUT_SECONDS = 30;
 
-    private static final int FORECAST_WINDOW_SIZE = 20;
+    private static final int FORECAST_WINDOW_SIZE = 100;
     private static final int FORECAST_HORIZON = 1;
     private static final double RIDGE_LAMBDA = 1.0;
 

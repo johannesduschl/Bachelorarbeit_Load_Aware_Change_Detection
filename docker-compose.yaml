@@ -21,9 +21,11 @@ services:
         condition: service_completed_successfully
     environment:
       TRAINING_FILE: /app/training/${DATASET:-weather}_train.csv
+      JAVA_TOOL_OPTIONS: "-Xmx4g"
     volumes:
       - ./results:/app/results
       - ./forecast-data:/app/training:ro
+
 
   changeDetector:
     build:

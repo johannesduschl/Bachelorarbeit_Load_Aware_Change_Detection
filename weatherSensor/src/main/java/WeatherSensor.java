@@ -17,7 +17,6 @@ public class WeatherSensor {
     private final int DATA_SIZE;
     private final int MS_INTERVAL;
     private static final double TRAIN_RATIO = 0.70;
-    private static final double TEST_START_RATIO = 0.85;
 
     public void start() {
         try {
@@ -26,8 +25,8 @@ public class WeatherSensor {
             if (data == null || data.isEmpty()) throw new IllegalStateException("No weather data loaded");
 
             int trainEnd = (int) (data.size() * TRAIN_RATIO);
-            int testStart = (int) (data.size() * TEST_START_RATIO);
-            if (trainEnd < 2 || testStart >= data.size()) throw new IllegalStateException("Insufficient weather data");
+            int testStart = trainEnd;
+            if (trainEnd < 101 || testStart >= data.size()) throw new IllegalStateException("Insufficient weather data");
 
             double globalMean = 0;
             for (int i = 0; i < trainEnd; i++) globalMean += data.get(i).getTemperature();

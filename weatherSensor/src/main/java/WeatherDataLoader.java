@@ -33,7 +33,7 @@ public class WeatherDataLoader {
 
         InputStream input = getClass()
                 .getClassLoader()
-                .getResourceAsStream("data_cleaned.txt");
+                .getResourceAsStream("data_cleaned_sensor_31.txt");
 
         if (input == null) {
             System.out.println("Input was null");
@@ -52,7 +52,7 @@ public class WeatherDataLoader {
                     String[] split = line.trim().split("\\s+");
 
                     LocalDateTime timestamp = LocalDateTime.parse(split[0] + " " + split[1], formatter);
-                    double temperature = Double.parseDouble(split[5]);
+                    double temperature = Double.parseDouble(split[4]);
                     WeatherData weatherData = new WeatherData(timestamp, temperature);
                     data.add(weatherData);
 

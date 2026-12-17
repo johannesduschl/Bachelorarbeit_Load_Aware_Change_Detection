@@ -1,0 +1,7 @@
+
+2026-12-06 14:08:27
+[ForecastEvaluator] Smile MAE: 6.316960 | RMSE: 10.403730
+
+
+BenchmarkResult(sentCount=4280, discardedCount=145720, transmissionRate=0.028533333333333334,
+mae=3.22945218363952, rmse=4.141946255124778, maxError=22.857599999999998, maeTRMetric=0.07966999952883916, latency=335315)

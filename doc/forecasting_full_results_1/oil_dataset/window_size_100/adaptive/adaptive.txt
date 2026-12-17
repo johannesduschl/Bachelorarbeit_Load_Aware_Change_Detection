@@ -1,0 +1,6 @@
+
+[ForecastEvaluator] Smile MAE: 4.113192 | RMSE: 4.912422
+
+Benchmark:
+BenchmarkResult(sentCount=2464, discardedCount=147536, transmissionRate=0.016426666666666666,
+mae=2.9832105384445033, rmse=3.7192036835522955, maxError=20.924999999999983, maeTRMetric=0.06862974477062544, latency=319814)
